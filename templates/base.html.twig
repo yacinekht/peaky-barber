@@ -1,10 +1,28 @@
+
+{% set salon = {
+    'nom': 'Peaky Barber',
+    'rue': '65 Rue Mirabeau',
+    'cp': '59800',
+    'ville': 'Lille',
+    'tel': '06 23 70 19 10',
+    'tel_intl': '+33623701910'
+} %}
+{% set horaires = [
+    {'jour': 'Lundi',    'schema': 'Monday',    'ouvert': '10:30', 'ferme': '19:00'},
+    {'jour': 'Mardi',    'schema': 'Tuesday',   'ouvert': '10:30', 'ferme': '19:00'},
+    {'jour': 'Mercredi', 'schema': 'Wednesday', 'ouvert': '10:30', 'ferme': '19:00'},
+    {'jour': 'Jeudi',    'schema': 'Thursday',  'ouvert': '10:30', 'ferme': '19:00'},
+    {'jour': 'Vendredi', 'schema': 'Friday',    'ouvert': '10:30', 'ferme': '19:00'},
+    {'jour': 'Samedi',   'schema': 'Saturday',  'ouvert': '10:30', 'ferme': '19:00'},
+    {'jour': 'Dimanche', 'schema': 'Sunday',    'ouvert': '10:30',  'ferme': '19:00'}
+] %}
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Peaky Barber{% endblock %}</title>
-{#    <link rel="preconnect" href="https://fonts.googleapis.com">#}
+    {#    <link rel="preconnect" href="https://fonts.googleapis.com">#}
     <link rel="icon" type="image/png" href="/images/logo.png">
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
     <style>
@@ -100,6 +118,9 @@
             margin-top: 80px;
         }
         footer strong { color: var(--gold); font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 2px; }
+        footer address { font-style: normal; line-height: 1.7; margin-top: 8px; }
+        footer a { color: #888; text-decoration: none; }
+        footer a:hover { color: var(--gold); }
     </style>
     <script async src="https://www.googletagmanager.com/gtag/js?id=GTM-5Z6TRZ5X"></script>
     <script>
@@ -112,36 +133,70 @@
     {% block stylesheets %}{% endblock %}
     <meta name="google-site-verification" content="o0iQQCmGqjafOUHYwTNUbA8HTEet6TS2K4J9IwKX5gw" />
     <meta name="description" content="Peaky Barber, barbier et coiffeur homme à Lille Fives. Dégradés modernes, tailles de barbe, coupes tendance et réservation en ligne." />
+
+    {# ===== SEO LOCAL : Schema.org LocalBusiness (page d'accueil uniquement) ===== #}
+    {% if app.request.attributes.get('_route') == 'home' %}
+        {% set ouverts = horaires|filter(h => h.ouvert) %}
+        <script type="application/ld+json">
+            {
+              "@context": "https://schema.org",
+              "@type": "HairSalon",
+              "name": "{{ salon.nom }}",
+      "description": "Barbier et coiffeur homme à Lille Fives : dégradés, coupes classiques, taille de barbe et réservation en ligne.",
+      "url": "{{ url('home') }}",
+      "telephone": "{{ salon.tel_intl }}",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "{{ salon.rue }}",
+        "postalCode": "{{ salon.cp }}",
+        "addressLocality": "{{ salon.ville }}",
+        "addressCountry": "FR"
+      },
+      "areaServed": "Lille",
+      "openingHoursSpecification": [
+            {% for h in ouverts %}
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": "{{ h.schema }}", "opens": "{{ h.ouvert }}", "closes": "{{ h.ferme }}" }{% if not loop.last %}{% endif %}
+
+            {% endfor %}
+            ]
+          }
+        </script>
+    {% endif %}
 </head>
 
 <body>
-    <nav>
-        <a href="{{ path('home') }}" class="nav-logo">Peaky<span>Barber</span></a>
-        <ul>
-            <li><a href="{{ path('home') }}">Accueil</a></li>
-            <li><a href="{{ path('home') }}#services">Services</a></li>
-            <li><a href="{{ path('home') }}#equipe">Notre équipe</a></li>
-            <li><a href="{{ path('home') }}#reservation">Réserver</a></li>
-        </ul>
-        <a href="{{ path('booking_new') }}" class="btn">Prendre RDV</a>
-    </nav>
+<nav>
+    <a href="{{ path('home') }}" class="nav-logo">Peaky<span>Barber</span></a>
+    <ul>
+        <li><a href="{{ path('home') }}">Accueil</a></li>
+        <li><a href="{{ path('home') }}#services">Services</a></li>
+        <li><a href="{{ path('home') }}#equipe">Notre équipe</a></li>
+        <li><a href="{{ path('home') }}#contact">Contact</a></li>
+        <li><a href="{{ path('home') }}#reservation">Réserver</a></li>
+    </ul>
+    <a href="{{ path('booking_new') }}" class="btn">Prendre RDV</a>
+</nav>
 
-    <div class="flash-messages">
-        {% for msg in app.flashes('success') %}
-            <div class="flash-success">✓ {{ msg }}</div>
-        {% endfor %}
-        {% for msg in app.flashes('error') %}
-            <div class="flash-error">✗ {{ msg }}</div>
-        {% endfor %}
-    </div>
+<div class="flash-messages">
+    {% for msg in app.flashes('success') %}
+        <div class="flash-success">✓ {{ msg }}</div>
+    {% endfor %}
+    {% for msg in app.flashes('error') %}
+        <div class="flash-error">✗ {{ msg }}</div>
+    {% endfor %}
+</div>
 
-    {% block body %}{% endblock %}
+{% block body %}{% endblock %}
 
-    <footer>
-        <strong>PeakyBarber</strong><br>
-        <p style="margin-top:8px">© {{ "now"|date("Y") }} Peaky Barber — Tous droits réservés</p>
-    </footer>
+<footer>
+    <strong>PeakyBarber</strong><br>
+    <address>
+        {{ salon.rue }}, {{ salon.cp }} {{ salon.ville }}<br>
+        <a href="tel:{{ salon.tel_intl }}">{{ salon.tel }}</a>
+    </address>
+    <p style="margin-top:8px">© {{ "now"|date("Y") }} Peaky Barber — Tous droits réservés</p>
+</footer>
 
-    {% block javascripts %}{% endblock %}
+{% block javascripts %}{% endblock %}
 </body>
 </html>
