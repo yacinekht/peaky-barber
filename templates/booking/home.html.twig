@@ -1,6 +1,8 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Peaky Barber — Barbershop à votre service{% endblock %}
+{% block title %}
+    Peaky Barber | Barbier & Coiffeur Homme à Lille Fives - Dégradé, Barbe & Coupe
+{% endblock %}
 
 {% block stylesheets %}
 <style>
@@ -149,14 +151,54 @@
 <div class="hero">
     <div>
         <p class="hero-tag">✦ Barbershop depuis 2018 ✦</p>
-        <h1>Peaky<br><span>Barber</span></h1>
-        <p>L'art de la coupe masculine. Précision, style et savoir-faire traditionnel dans un cadre unique.</p>
-        <div class="hero-btns">
+        <h1>
+            Barbier & Coiffeur Homme à Lille Fives
+        </h1>
+
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:42px;color:var(--gold);letter-spacing:4px;">
+            PEAKY BARBER
+        </div>
+        <p>
+            L'art de la coupe masculine à Lille Fives. Dégradés modernes, taille de barbe,
+            coupes classiques et soins réalisés par des professionnels passionnés.
+            Réservation en ligne simple et rapide.
+        </p>        <div class="hero-btns">
             <a href="{{ path('booking_new') }}" class="btn">Réserver maintenant</a>
             <a href="#services" class="btn btn-outline">Nos services</a>
         </div>
     </div>
 </div>
+    <section>
+        <p class="section-tag">✦ Votre Barbier à Lille Fives</p>
+
+        <h2 class="section-title">
+            Salon de coiffure homme et barbier à Lille Fives
+        </h2>
+
+        <div style="max-width:900px;line-height:1.9;color:#cfcfcf;font-size:16px">
+
+            <p>
+                Peaky Barber est un salon de coiffure homme spécialisé dans les coupes modernes,
+                les dégradés, la taille de barbe et l'entretien capillaire.
+            </p>
+
+            <br>
+
+            <p>
+                Notre équipe met son expertise au service de chaque client afin de proposer
+                une expérience professionnelle, un accueil chaleureux et un résultat soigné.
+            </p>
+
+            <br>
+
+            <p>
+                Que vous recherchiez une coupe classique, un dégradé américain,
+                une taille de barbe précise ou un entretien complet,
+                Peaky Barber est votre référence à Lille Fives.
+            </p>
+
+        </div>
+    </section>
 
 {# SERVICES #}
 <section id="services">
@@ -189,7 +231,7 @@
             {% for barber in barbers %}
             <div class="barber-card">
                 {% if barber.photo %}
-                    <img src="/uploads/barbers/{{ barber.photo }}" alt="{{ barber.name }}" class="barber-photo">
+                    <img src="/uploads/barbers/{{ barber.photo }}" alt="Barbier {{ barber.name }} chez Peaky Barber à Lille Fives" class="barber-photo">
                 {% else %}
                     <div class="barber-photo-placeholder">✂</div>
                 {% endif %}
@@ -209,7 +251,55 @@
         </div>
     </div>
 </section>
+    <section>
+        <p class="section-tag">✦ FAQ</p>
 
+        <h2 class="section-title">
+            Questions fréquentes
+        </h2>
+
+        <div style="max-width:900px;line-height:1.9;color:#cfcfcf">
+
+            <h3 style="color:var(--gold);margin-bottom:10px">
+                Faut-il prendre rendez-vous ?
+            </h3>
+
+            <p>
+                Oui, la réservation en ligne permet de choisir facilement votre créneau.
+            </p>
+
+            <br>
+
+            <h3 style="color:var(--gold);margin-bottom:10px">
+                Quels services propose Peaky Barber ?
+            </h3>
+
+            <p>
+                Coupe homme, dégradé, taille de barbe, entretien de barbe et coiffure masculine.
+            </p>
+
+            <br>
+
+            <h3 style="color:var(--gold);margin-bottom:10px">
+                Combien de temps dure une prestation ?
+            </h3>
+
+            <p>
+                La durée varie selon le service choisi. Les informations sont indiquées lors de la réservation.
+            </p>
+
+            <br>
+
+            <h3 style="color:var(--gold);margin-bottom:10px">
+                Comment réserver ?
+            </h3>
+
+            <p>
+                Vous pouvez réserver directement en ligne en quelques clics depuis le site.
+            </p>
+
+        </div>
+    </section>
 {# CTA #}
 <div class="cta-band" id="reservation" >
     <h2>Prêt pour une nouvelle coupe ?</h2>
