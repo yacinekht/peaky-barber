@@ -1,4 +1,3 @@
-
 {% set salon = {
     'nom': 'Peaky Barber',
     'rue': '65 Rue Mirabeau',
@@ -14,16 +13,35 @@
     {'jour': 'Jeudi',    'schema': 'Thursday',  'ouvert': '10:30', 'ferme': '19:00'},
     {'jour': 'Vendredi', 'schema': 'Friday',    'ouvert': '10:30', 'ferme': '19:00'},
     {'jour': 'Samedi',   'schema': 'Saturday',  'ouvert': '10:30', 'ferme': '19:00'},
-    {'jour': 'Dimanche', 'schema': 'Sunday',    'ouvert': '10:30',  'ferme': '19:00'}
+    {'jour': 'Dimanche', 'schema': 'Sunday',    'ouvert': '10:30', 'ferme': '19:00'}
 ] %}
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+                new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-5Z6TRZ5X');</script>
+    <!-- End Google Tag Manager -->
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Peaky Barber{% endblock %}</title>
-    {#    <link rel="preconnect" href="https://fonts.googleapis.com">#}
-    <link rel="icon" type="image/png" href="/images/logo.png">
+    <title>{% block title %}Peaky Barber | Barbier & Coiffeur Homme à Lille Fives{% endblock %}</title>
+    <meta name="description" content="Peaky Barber, barbier et coiffeur homme à Lille Fives. Dégradés modernes, tailles de barbe, coupes tendance et réservation en ligne.">
+    <meta name="google-site-verification" content="o0iQQCmGqjafOUHYwTNUbA8HTEet6TS2K4J9IwKX5gw">
+    <meta property="og:site_name" content="Peaky Barber">
+    <meta property="og:title" content="Peaky Barber | Barbier & Coiffeur Homme à Lille Fives">
+    <meta property="og:type" content="website">
+
+    {# Favicon : fichiers carrés (48x48 minimum), à placer dans public/ #}
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -122,40 +140,44 @@
         footer a { color: #888; text-decoration: none; }
         footer a:hover { color: var(--gold); }
     </style>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=GTM-5Z6TRZ5X"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'GTM-5Z6TRZ5X');
-    </script>
 
     {% block stylesheets %}{% endblock %}
-    <meta name="google-site-verification" content="o0iQQCmGqjafOUHYwTNUbA8HTEet6TS2K4J9IwKX5gw" />
-    <meta name="description" content="Peaky Barber, barbier et coiffeur homme à Lille Fives. Dégradés modernes, tailles de barbe, coupes tendance et réservation en ligne." />
 
-    {# ===== SEO LOCAL : Schema.org LocalBusiness (page d'accueil uniquement) ===== #}
+    {# ===== SEO : données structurées (page d'accueil uniquement) ===== #}
     {% if app.request.attributes.get('_route') == 'home' %}
         {% set ouverts = horaires|filter(h => h.ouvert) %}
+
+        {# Nom du site affiché dans Google #}
+        <script type="application/ld+json">
+            {
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              "name": "Peaky Barber",
+              "alternateName": "PeakyBarber",
+              "url": "{{ url('home') }}"
+        }
+        </script>
+
+        {# Entreprise locale #}
         <script type="application/ld+json">
             {
               "@context": "https://schema.org",
               "@type": "HairSalon",
               "name": "{{ salon.nom }}",
-      "description": "Barbier et coiffeur homme à Lille Fives : dégradés, coupes classiques, taille de barbe et réservation en ligne.",
-      "url": "{{ url('home') }}",
-      "telephone": "{{ salon.tel_intl }}",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "{{ salon.rue }}",
-        "postalCode": "{{ salon.cp }}",
-        "addressLocality": "{{ salon.ville }}",
-        "addressCountry": "FR"
-      },
-      "areaServed": "Lille",
-      "openingHoursSpecification": [
+          "description": "Barbier et coiffeur homme à Lille Fives : dégradés, coupes classiques, taille de barbe et réservation en ligne.",
+          "url": "{{ url('home') }}",
+          "telephone": "{{ salon.tel_intl }}",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "{{ salon.rue }}",
+            "postalCode": "{{ salon.cp }}",
+            "addressLocality": "{{ salon.ville }}",
+            "addressCountry": "FR"
+          },
+          "areaServed": "Lille",
+          "openingHoursSpecification": [
             {% for h in ouverts %}
-        { "@type": "OpeningHoursSpecification", "dayOfWeek": "{{ h.schema }}", "opens": "{{ h.ouvert }}", "closes": "{{ h.ferme }}" }{% if not loop.last %}{% endif %}
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": "{{ h.schema }}", "opens": "{{ h.ouvert }}", "closes": "{{ h.ferme }}" }{% if not loop.last %}{% endif %}
 
             {% endfor %}
             ]
@@ -165,8 +187,13 @@
 </head>
 
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5Z6TRZ5X"
+                  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
 <nav>
-    <a href="{{ path('home') }}" class="nav-logo">Peaky<span>Barber</span></a>
+    <a href="{{ path('home') }}" class="nav-logo">Peaky <span>Barber</span></a>
     <ul>
         <li><a href="{{ path('home') }}">Accueil</a></li>
         <li><a href="{{ path('home') }}#services">Services</a></li>
@@ -189,7 +216,7 @@
 {% block body %}{% endblock %}
 
 <footer>
-    <strong>PeakyBarber</strong><br>
+    <strong>Peaky Barber</strong><br>
     <address>
         {{ salon.rue }}, {{ salon.cp }} {{ salon.ville }}<br>
         <a href="tel:{{ salon.tel_intl }}">{{ salon.tel }}</a>
