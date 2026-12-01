@@ -177,7 +177,7 @@
           "areaServed": "Lille",
           "openingHoursSpecification": [
             {% for h in ouverts %}
-            { "@type": "OpeningHoursSpecification", "dayOfWeek": "{{ h.schema }}", "opens": "{{ h.ouvert }}", "closes": "{{ h.ferme }}" }{% if not loop.last %}{% endif %}
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": "{{ h.schema }}", "opens": "{{ h.ouvert }}", "closes": "{{ h.ferme }}" }{% if not loop.last %},{% endif %}
 
             {% endfor %}
             ]
